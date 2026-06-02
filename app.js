@@ -53,6 +53,8 @@
       "error.emptyJson": "El JSON de entrada está vacío.",
       "error.invalidJson": "JSON inválido.",
       "error.noProps": "Indica al menos una propiedad a eliminar.",
+      "error.copyManual":
+        "No se pudo copiar. El resultado está seleccionado; usa Ctrl+C.",
       "success.removed":
         "Se eliminaron {count} propiedad(es): {names}.",
       "success.copied": "Resultado copiado al portapapeles.",
@@ -90,6 +92,8 @@
       "error.emptyJson": "Input JSON is empty.",
       "error.invalidJson": "Invalid JSON.",
       "error.noProps": "Enter at least one property to remove.",
+      "error.copyManual":
+        "Could not copy. Output is selected — press Ctrl+C.",
       "success.removed": "Removed {count} properties: {names}.",
       "success.copied": "Result copied to clipboard.",
     },
@@ -365,8 +369,7 @@
       },
       function () {
         outputEl.select();
-        document.execCommand("copy");
-        setStatus(t("success.copied"), "ok");
+        setStatus(t("error.copyManual"), "warn");
       }
     );
   });
