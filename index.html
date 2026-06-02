@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editor JSON</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("json-editor-theme");
+        if (t === "light" || t === "dark") {
+          document.documentElement.setAttribute("data-theme", t);
+        }
+        var l = localStorage.getItem("json-editor-lang");
+        if (l === "es" || l === "en") {
+          document.documentElement.setAttribute("lang", l);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <div class="app">
+    <header class="header">
+      <div class="header__text">
+        <p class="header__eyebrow" data-i18n="eyebrow">Herramientas JSON</p>
+        <h1 data-i18n="title">Editor JSON</h1>
+        <p class="subtitle" data-i18n="subtitle">Pega tu JSON, aplica operaciones y obtén el resultado formateado.</p>
+      </div>
+
+      <div class="header__prefs">
+        <label class="pref-card" for="lang-toggle">
+          <span class="pref-card__label" data-i18n="lang.label">Idioma</span>
+          <span class="pref-card__icons">
+            <span class="pref-card__badge pref-card__badge--es" id="lang-badge-es">ES</span>
+            <span class="pref-card__track">
+              <input
+                type="checkbox"
+                id="lang-toggle"
+                class="pref-card__input"
+                role="switch"
+                aria-checked="false"
+                data-i18n-aria="lang.ariaEn"
+              >
+              <span class="pref-card__thumb"></span>
+            </span>
+            <span class="pref-card__badge pref-card__badge--en" id="lang-badge-en">EN</span>
+          </span>
+          <span class="pref-card__value" id="lang-mode-label">Español</span>
+        </label>
+
+        <label class="pref-card" for="theme-toggle">
+          <span class="pref-card__label" data-i18n="theme.label">Tema</span>
+          <span class="pref-card__icons">
+            <svg class="pref-card__icon pref-card__icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+            </svg>
+            <span class="pref-card__track">
+              <input
+                type="checkbox"
+                id="theme-toggle"
+                class="pref-card__input"
+                role="switch"
+                aria-checked="false"
+                data-i18n-aria="theme.ariaDark"
+              >
+              <span class="pref-card__thumb"></span>
+            </span>
+            <svg class="pref-card__icon pref-card__icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </span>
+          <span class="pref-card__value" id="theme-mode-label">Claro</span>
+        </label>
+      </div>
+    </header>
+
+    <main class="panels">
+      <section class="panel panel--input" aria-labelledby="input-heading">
+        <div class="panel__head">
+          <h2 id="input-heading" data-i18n="input.heading">Entrada</h2>
+          <button type="button" class="btn btn--ghost" id="btn-clear-input" data-i18n="btn.clear">Limpiar</button>
+        </div>
+        <textarea
+          id="json-input"
+          class="editor"
+          spellcheck="false"
+          data-i18n-placeholder="input.placeholder"
+          placeholder='Pega tu JSON aquí, por ejemplo:&#10;{ "a": 1, "b": { "a": 2, "c": 3 } }'
+        ></textarea>
+        <p class="panel__hint" id="input-status" role="status"></p>
+      </section>
+
+      <section class="panel panel--output" aria-labelledby="output-heading">
+        <div class="panel__head">
+          <h2 id="output-heading" data-i18n="output.heading">Resultado</h2>
+          <button type="button" class="btn btn--ghost" id="btn-copy-output" data-i18n="btn.copy">Copiar</button>
+        </div>
+        <textarea
+          id="json-output"
+          class="editor editor--readonly"
+          readonly
+          spellcheck="false"
+          data-i18n-placeholder="output.placeholder"
+          placeholder="El resultado de las operaciones aparecerá aquí."
+        ></textarea>
+      </section>
+    </main>
+
+    <aside class="toolbar" aria-labelledby="tools-heading">
+      <h2 id="tools-heading" class="toolbar__title" data-i18n="tools.heading">Operaciones</h2>
+
+      <div class="tool">
+        <label class="tool__label" for="props-to-remove" data-i18n="tool.remove.label">
+          Quitar propiedades
+        </label>
+        <p class="tool__desc" data-i18n="tool.remove.desc">
+          Nombres separados por comas. Se eliminan en todos los niveles del JSON.
+        </p>
+        <div class="tool__row">
+          <input
+            type="text"
+            id="props-to-remove"
+            class="input"
+            data-i18n-placeholder="tool.remove.placeholder"
+            placeholder="ej: id, _meta, password"
+            autocomplete="off"
+          >
+          <button type="button" class="btn btn--primary" id="btn-remove-props" data-i18n="btn.apply">
+            Aplicar
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
