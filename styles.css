@@ -469,6 +469,10 @@ body {
   color: var(--text-muted);
 }
 
+.tool + .tool {
+  margin-top: 1.75rem;
+}
+
 .tool__label {
   display: block;
   font-weight: 600;

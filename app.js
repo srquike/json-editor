@@ -55,6 +55,10 @@
       "error.noProps": "Indica al menos una propiedad a eliminar.",
       "error.copyManual":
         "No se pudo copiar. El resultado está seleccionado; usa Ctrl+C.",
+      "tool.validate.label": "Validar y dar formato",
+      "tool.validate.desc":
+        "Valida la sintaxis y aplica formato estructurado al objeto JSON.",
+      "success.formatted": "JSON validado y formateado correctamente.",
       "success.removed":
         "Se eliminaron {count} propiedad(es): {names}.",
       "success.copied": "Resultado copiado al portapapeles.",
@@ -94,6 +98,10 @@
       "error.noProps": "Enter at least one property to remove.",
       "error.copyManual":
         "Could not copy. Output is selected — press Ctrl+C.",
+      "tool.validate.label": "Validate and format",
+      "tool.validate.desc":
+        "Validate syntax and apply structured formatting to the JSON object.",
+      "success.formatted": "JSON validated and formatted successfully.",
       "success.removed": "Removed {count} properties: {names}.",
       "success.copied": "Result copied to clipboard.",
     },
@@ -326,27 +334,39 @@
     setStatus(message, "error");
   }
 
-  document.getElementById("btn-remove-props").addEventListener("click", function () {
+  function withValidJson(callback) {
     var parsed = parseJson(inputEl.value);
     if (!parsed.ok) {
       showError(parsed.message);
       return;
     }
+    callback(parsed.data);
+  }
 
-    var names = parsePropertyNames(propsInputEl.value);
-    if (names.length === 0) {
-      showError(t("error.noProps"));
-      return;
-    }
+  document.getElementById("btn-remove-props").addEventListener("click", function () {
+    withValidJson(function (data) {
+      var names = parsePropertyNames(propsInputEl.value);
+      if (names.length === 0) {
+        showError(t("error.noProps"));
+        return;
+      }
 
-    var keysToRemove = new Set(names);
-    var result = removePropertiesDeep(parsed.data, keysToRemove);
+      var keysToRemove = new Set(names);
+      var result = removePropertiesDeep(data, keysToRemove);
 
-    showOutput(result);
-    setStatus(
-      t("success.removed", { count: names.length, names: names.join(", ") }),
-      "ok"
-    );
+      showOutput(result);
+      setStatus(
+        t("success.removed", { count: names.length, names: names.join(", ") }),
+        "ok"
+      );
+    });
+  });
+
+  document.getElementById("btn-validate").addEventListener("click", function () {
+    withValidJson(function (data) {
+      showOutput(data);
+      setStatus(t("success.formatted"), "ok");
+    });
   });
 
   document.getElementById("btn-clear-input").addEventListener("click", function () {
